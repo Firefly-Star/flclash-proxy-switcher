@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlClash Proxy Switcher</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="card">
+    <header class="header">
+      <div class="title-wrap">
+        <span class="dot" id="statusDot"></span>
+        <div>
+          <h1>FlClash 代理切换</h1>
+          <p class="subtitle" id="statusText">正在读取状态...</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="modes">
+      <button class="mode-btn" data-mode="flclash" id="btnFlclash">
+        <div class="mode-title">
+          <span>FlClash 代理</span>
+          <span class="pill" id="proxyPill">127.0.0.1:7890</span>
+        </div>
+        <div class="mode-desc">流量经本地 FlClash 端口转发</div>
+      </button>
+
+      <button class="mode-btn" data-mode="direct" id="btnDirect">
+        <div class="mode-title">
+          <span>强制直连 (Direct)</span>
+          <span class="pill pill-green">直连</span>
+        </div>
+        <div class="mode-desc">绕过系统代理，直接连接目标网络</div>
+      </button>
+
+      <button class="mode-btn" data-mode="system" id="btnSystem">
+        <div class="mode-title">
+          <span>跟随系统 (System)</span>
+          <span class="pill pill-gray">默认</span>
+        </div>
+        <div class="mode-desc">使用操作系统当前的代理设置</div>
+      </button>
+    </section>
+
+    <details class="settings">
+      <summary>代理端口与协议设置</summary>
+      <div class="form-grid">
+        <label>
+          协议
+          <select id="schemeInput">
+            <option value="http">HTTP (Mixed)</option>
+            <option value="socks5">SOCKS5</option>
+          </select>
+        </label>
+        <label>
+          主机
+          <input type="text" id="hostInput" value="127.0.0.1" />
+        </label>
+        <label>
+          端口
+          <input type="number" id="portInput" value="7890" min="1" max="65535" />
+        </label>
+      </div>
+      <button class="save-btn" id="saveBtn">保存并应用</button>
+    </details>
+
+    <footer class="note">
+      提示：Chromium 代理作用于当前浏览器 Profile（配置）的所有普通窗口；不同 Profile 或 Edge 可各自独立切换。
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
